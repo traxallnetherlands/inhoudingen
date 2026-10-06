@@ -654,20 +654,23 @@
     }
     .workflow-step.is-active { filter: none; opacity: 1; background: var(--white); }
 
-  </style>
+  
+.tools-back-link{justify-self:end;color:#213153;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}.tools-back-link:hover{text-decoration:underline;color:#18243d}.tools-back-link:focus-visible{outline:2px solid #f59e0b;outline-offset:4px;border-radius:3px}
+@media(max-width:650px){.tools-back-link{justify-self:center;white-space:normal;text-align:center}}
+</style>
 </head>
 <body>
   <header class="topbar">
     <img src="logo-traxall.png" alt="TraXall logo" class="topbar-logo">
     <h1 id="pageTitle">Inhoudingen</h1>
-    <div class="topbar-spacer" aria-hidden="true"></div>
+    <a class="tools-back-link" href="https://traxallnetherlands.github.io/traxalltools/">&lt; Terug naar TraXall Tools</a>
   </header>
   <main>
     <div class="grid">
       <div class="left-stack">
       <section class="card workflow-step step-one is-active" id="stepOneCard">
         <div class="card-header">
-          <h2 id="uploadHeading">Kostenexport Trax-It</h2>
+          <h2 id="uploadHeading">Facturenoverzicht uploaden</h2>
           <span class="step" id="step1">1.</span>
         </div>
         <div class="card-body">
@@ -676,7 +679,7 @@
               <path d="M4 15.5A4.5 4.5 0 0 1 8.5 11h.3A6 6 0 1 1 19 15.3"></path>
               <path d="M12 12v8m0-8-3 3m3-3 3 3"></path>
             </svg>
-            <strong id="uploadMain">Bestand uploaden</strong>
+            <strong id="uploadMain">Facturenoverzicht selecteren</strong>
             
           </label>
           <input type="file" id="fileInput" accept=".xlsx,.xls,.xlsm">
@@ -770,7 +773,7 @@
 
     <section class="card results-card workflow-step is-locked" id="resultsCard">
       <div class="card-header results-header">
-        <span class="step">5.</span>
+        <span class="step">4.</span>
         <h2>Resultaten</h2>
         <span id="resultsCount">0 regels</span>
       </div>
@@ -1133,15 +1136,7 @@
       els.summarySource.textContent = sourceRows.length.toLocaleString(language === 'nl' ? 'nl-NL' : 'en-GB');
       els.summaryMatched.textContent = processedRows.length.toLocaleString(language === 'nl' ? 'nl-NL' : 'en-GB');
       const total = processedRows.reduce((sum, row) => sum + row.TTC, 0);
-      const formattedTotal = new Intl.NumberFormat(
-  'nl-NL',
-  {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2
-  }
-).format(total);
-
-els.summaryTotal.textContent = `€\u00A0${formattedTotal}`;
+      els.summaryTotal.textContent = new Intl.NumberFormat(language === 'nl' ? 'nl-NL' : 'en-GB', { style: 'currency', currency: 'EUR' }).format(total);
 
       renderResultsTable();
       setWorkflowState();
